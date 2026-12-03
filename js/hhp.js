@@ -12,11 +12,18 @@
   const observer = new IntersectionObserver(entries => entries.forEach(e => {if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:0.08});
   document.querySelectorAll('.reveal').forEach(e => observer.observe(e));
  }
+ // Muted inline video autoplay, including devices with reduced motion enabled.
  const videos = [...document.querySelectorAll('video')];
- const control = document.querySelector('.motion-control');
- const setPaused = paused => {videos.forEach(v => {if(paused)v.pause();else v.play().catch(()=>{});});document.body.classList.toggle('motion-paused',paused);control.setAttribute('aria-pressed', String(paused));control.textContent = paused ? 'Putar video ▷' : 'Jeda video Ⅱ';};
- control.addEventListener('click',()=>setPaused(control.getAttribute('aria-pressed')!=='true'));
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)setPaused(true);
+ const playVideo = video => {if(!document.hidden)video.play().catch(()=>{});};
+ videos.forEach(video => {
+  video.autoplay=true;video.loop=true;video.muted=true;video.defaultMuted=true;video.playsInline=true;video.controls=false;
+  video.setAttribute('muted','');video.setAttribute('playsinline','');video.removeAttribute('controls');
+  video.addEventListener('loadeddata',()=>playVideo(video));
+  playVideo(video);
+ });
+ document.body.classList.remove('motion-paused');
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)videos.forEach(playVideo);});
+ document.addEventListener('pointerdown',()=>videos.forEach(playVideo),{once:true,passive:true});
  const form = document.querySelector('#inquiry-form');
  const status = form.querySelector('.form-status');
  const summary = form.querySelector('.summary');

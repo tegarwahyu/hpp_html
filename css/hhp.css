@@ -6,5 +6,9 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.js-ready .reveal{opacity:1;transform:none}}
 
 /* Warna khusus tiga tombol CTA beranda. */
-.button.light.cta-orange{background:#C9A56A;color:#1D1B1D}
-.button.light.cta-orange:hover,.button.light.cta-orange:active{background:#D7B77B;color:#1D1B1D}
+.button.light.cta-orange{background:#FD3500;color:#ffffff}
+.button.light.cta-orange:hover,.button.light.cta-orange:active{background:#FD3500;color:#ffffff}
+
+/* Autoplay requested: hide playback controls and keep the ticker moving. */
+.motion-control,.ticker-toggle,.client-motion{display:none!important}
+.ticker>div{animation:ticker 38s linear infinite!important;animation-play-state:running!important}
